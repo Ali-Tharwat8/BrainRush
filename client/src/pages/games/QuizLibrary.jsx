@@ -8,7 +8,7 @@ import QuizForm from "@/components/Moderator/QuizForm";
 
 // --- IMPORTS FOR PARTY CREATION (Restored) ---
 import { QuizDetailsDialog } from "@/components/game/Quiz/PackDesign/QuizDetailsDialog";
-import { CreateQuizDialog } from "@/components/game/quiz/CreateQuizDialog";
+import { CreateQuizDialog } from "@/components/game/Quiz/CreateQuizDialog";
 
 // --- SUB-COMPONENT: Pack Card ---
 const PackCard = ({ pack, onClick }) => (
@@ -92,8 +92,8 @@ const QuizLibrary = () => {
 
   // State 2: Playing a Pack (Party Flow)
   const [selectedPack, setSelectedPack] = useState(null);
-  const [detailsOpen, setDetailsOpen] = useState(false); 
-  const [setupOpen, setSetupOpen] = useState(false); 
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const [setupOpen, setSetupOpen] = useState(false);
 
   // --- HANDLERS ---
 
@@ -200,7 +200,7 @@ const QuizLibrary = () => {
         open={detailsOpen}
         onOpenChange={setDetailsOpen}
         pack={selectedPack}
-        onPlay={handleProceedToSetup} 
+        onPlay={handleProceedToSetup}
       />
 
       {/* 3. Party Setup / Config (Restored) */}
