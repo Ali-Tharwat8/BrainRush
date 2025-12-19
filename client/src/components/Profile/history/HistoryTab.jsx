@@ -1,5 +1,5 @@
 import { useGameHistory } from "@/hooks/games/useGameHistory";
-import { HistoryCard } from "@/components/profile/history/HistoryCard";
+import { HistoryCard } from "@/components/Profile/history/HistoryCard";
 import { Loader2, ScrollText, Ghost } from "lucide-react";
 
 const HistoryTab = () => {
