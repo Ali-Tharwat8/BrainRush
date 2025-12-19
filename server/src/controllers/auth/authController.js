@@ -11,16 +11,16 @@ import { signupSchema, loginSchema, forgotPasswordSchema, resetPasswordSchema} f
 
 // Cookie configuration for secure token storage
 const cookieOptions = {
-  httpOnly: true, // Prevents client-side JS from accessing cookie (XSS protection)
-  secure: process.env.NODE_ENV === 'production', // HTTPS only in production
-  sameSite: 'strict', // CSRF protection
-  maxAge: 15 * 60 * 1000 // 15 minutes (matches access token expiry)
+  httpOnly: true,
+  secure: true, 
+  sameSite: 'none', 
+  maxAge: 15 * 60 * 1000 
 };
 
 const clearCookieOptions = {
   httpOnly: true,
-  sameSite: 'strict',
-  secure: process.env.NODE_ENV === 'production'
+  secure: true,
+  sameSite: 'none',
 };
 
 // --- 1. SIGNUP ---
