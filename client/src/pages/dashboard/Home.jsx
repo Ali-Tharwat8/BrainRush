@@ -6,7 +6,7 @@ import {
   ShoppingBag,
   Flame,
   ArrowRight,
-  Frown
+  Frown,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { JoinGameDialog } from "@/components/game/JoinGameDialog";
@@ -15,7 +15,7 @@ import { useAuth } from "@/context/AuthContext";
 import { background } from "@/assets";
 import { useNavigate } from "react-router-dom";
 import { QuizDetailsDialog } from "@/components/game/Quiz/PackDesign/QuizDetailsDialog";
-import { CreateQuizDialog } from "@/components/game/quiz/CreateQuizDialog";
+import { CreateQuizDialog } from "@/components/game/Quiz/CreateQuizDialog";
 import { useState } from "react";
 import { useboards } from "@/hooks/Admin/useDashboard";
 import { useActiveParties } from "@/hooks/dashboard/useParties";
@@ -269,7 +269,8 @@ const Home = () => {
                         <td className="p-4 text-right pr-6 font-mono text-violet-400 font-bold">
                           {Number(player.total_score).toLocaleString()}
                         </td>
-                      </tr>                    ))
+                      </tr>
+                    ))
                   ) : (
                     <tr>
                       <td colSpan="3" className="p-8 text-center text-gray-500">
@@ -413,7 +414,7 @@ const Home = () => {
         open={detailsOpen}
         onOpenChange={setDetailsOpen}
         pack={selectedPack}
-        onPlay={handleProceedToSetup} 
+        onPlay={handleProceedToSetup}
       />
       <CreateQuizDialog
         open={setupOpen}
