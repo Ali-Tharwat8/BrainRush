@@ -36,7 +36,7 @@ const InviteListener = () => {
 
     const handleInvite = (data) => {
       // Play notification sound (fails silently if file missing)
-      const audio = new Audio("/sounds/notification.mp3");
+      const audio = new Audio("/sounds/correct  .mp3");
       audio.play().catch(() => {});
 
       // Create interactive toast notification

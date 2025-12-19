@@ -15,7 +15,7 @@ import { SocketProvider } from "@/context/SocketContext";
 // --- LAYOUTS ---
 import AuthLayout from "@/layouts/AuthLayout";
 
-// --- PUBLIC PAGES ---
+// --- PUBLIC pages ---
 import Index from "@/pages/Index";
 import NotFound from "@/pages/NotFound";
 
@@ -29,16 +29,16 @@ import ResetPassword from "@/pages/ResetPassword";
 import Header from "./components/Header.jsx";
 import ButtonGradient from "./assets/svg/ButtonGradient.jsx";
 
-// --- PLAYER PAGES (General) ---
+// --- PLAYER pages (General) ---
 import Home from "./pages/dashboard/Home.jsx";
-import Profile from "./Pages/Profile.jsx";
-import PublicProfilePage from "./Pages/PublicProfilePage.jsx";
-import Shop from "./Pages/Shop.jsx";
-import Friends from "./Pages/Friends.jsx";
-import Notifications from "./Pages/Notifications.jsx";
-import CreateGame from "./Pages/CreateGame.jsx"; 
-import AddFriend from "./Pages/addFriend.jsx";
-import Party from "./Pages/Party.jsx";
+import Profile from "./pages/Profile.jsx";
+import PublicProfilePage from "./pages/PublicProfilePage.jsx";
+import Shop from "./pages/Shop.jsx";
+import Friends from "./pages/Friends.jsx";
+import Notifications from "./pages/Notifications.jsx";
+import CreateGame from "./pages/CreateGame.jsx";
+import AddFriend from "./pages/addFriend.jsx";
+import Party from "./pages/Party.jsx";
 
 // --- NEW ACTIVE GAME ORCHESTRATOR ---
 import GameRoom from "@/pages/games/Game.jsx";
@@ -47,18 +47,18 @@ import QuizLibrary from "@/pages/games/QuizLibrary.jsx";
 import Chat from "@/pages/chat/chat.jsx";
 import InviteListener from "@/components/game/InviteListener"; // FROM CODE 1
 
-// --- MODERATOR PAGES ---
-import ModDashboard from "./Pages/Moderator/ModDashboard.jsx";
-import ModWordBank from "./Pages/Moderator/ModWordBank.jsx";
-import ModQuizzes from "./Pages/Moderator/ModQuizzes.jsx";
-import ModShop from "./Pages/Moderator/ModShop.jsx";
-import ModAchievements from "./Pages/Moderator/ModAchievements.jsx";
-import ModRequests from "./Pages/Moderator/ModRequests.jsx";
-import ModSettings from "./Pages/Moderator/ModSettings.jsx";
+// --- MODERATOR pages ---
+import ModDashboard from "./pages/Moderator/ModDashboard.jsx";
+import ModWordBank from "./pages/Moderator/ModWordBank.jsx";
+import ModQuizzes from "./pages/Moderator/ModQuizzes.jsx";
+import ModShop from "./pages/Moderator/ModShop.jsx";
+import ModAchievements from "./pages/Moderator/ModAchievements.jsx";
+import ModRequests from "./pages/Moderator/ModRequests.jsx";
+import ModSettings from "./pages/Moderator/ModSettings.jsx";
 
-// --- ADMIN PAGES (FROM CODE 2) ---
-import ViewReports from "./Pages/Admin/ViewReports.jsx";
-import AdUsers from "./Pages/Admin/AdUsers.jsx";
+// --- ADMIN pages (FROM CODE 2) ---
+import ViewReports from "./pages/Admin/ViewReports.jsx";
+import AdUsers from "./pages/Admin/AdUsers.jsx";
 
 const queryClient = new QueryClient();
 
@@ -68,7 +68,7 @@ const MainAppLayout = () => {
     <>
       <ButtonGradient />
       <div className="pt-[4.75rem] lg:pt-[5.25rem] overflow-hidden min-h-screen bg-[#0E0C15]">
-        <InviteListener /> 
+        <InviteListener />
         <Header />
         <Outlet />
       </div>
@@ -97,7 +97,8 @@ const RoleGuard = ({ allowedRoles, children }) => {
 
   if (!allowedRoles.includes(userRole)) {
     if (userRole === "PLAYER") return <Navigate to="/dashboard" replace />;
-    if (userRole === "MODERATOR") return <Navigate to="/moderator/dashboard" replace />;
+    if (userRole === "MODERATOR")
+      return <Navigate to="/moderator/dashboard" replace />;
     if (userRole === "ADMIN") return <Navigate to="/admin/dashboard" replace />;
     return <Navigate to="/" replace />;
   }
@@ -112,7 +113,8 @@ const RootRedirect = () => {
 
   if (user) {
     const role = user.role?.toUpperCase();
-    if (role === "MODERATOR") return <Navigate to="/moderator/dashboard" replace />;
+    if (role === "MODERATOR")
+      return <Navigate to="/moderator/dashboard" replace />;
     if (role === "ADMIN") return <Navigate to="/admin/dashboard" replace />;
     return <Navigate to="/dashboard" replace />;
   }
@@ -123,7 +125,7 @@ const RootRedirect = () => {
 // 4. MAIN APP COMPONENT
 const App = () => (
   <QueryClientProvider client={queryClient}>
-  <Toaster />    
+    <Toaster />
     <BrowserRouter>
       <AuthProvider>
         <SocketProvider>
@@ -136,12 +138,14 @@ const App = () => (
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route path="/forgot-password" element={<ForgotPassword />} />
-              <Route path="/reset-password/:token" element={<ResetPassword />} />
+              <Route
+                path="/reset-password/:token"
+                element={<ResetPassword />}
+              />
             </Route>
 
             {/* --- PROTECTED ROUTES --- */}
             <Route element={<MainAppLayout />}>
-              
               {/* === PLAYER DASHBOARD & TOOLS === */}
               <Route
                 path="/dashboard"
@@ -215,7 +219,7 @@ const App = () => (
                   </RoleGuard>
                 }
               />
-              
+
               {/* === GAME LIBRARY === */}
               <Route
                 path="/quiz-library"
