@@ -107,36 +107,35 @@ app.get('/', (req, res) => {
 });
 
 // Auth & User
-app.use('/api/auth', authRoutes);
-app.use('/api/profile', ProfileRoutes);
-app.use('/api/shop', shopRoutes);
-app.use('/api/friend', friendsRoutes);
-app.use('/api/notification', notificationRoutes);
-app.use('/api/upload', uploadRouter);
+app.use('/auth', authRoutes);
+app.use('/profile', ProfileRoutes);
+app.use('/shop', shopRoutes);
+app.use('/friend', friendsRoutes);
+app.use('/notification', notificationRoutes);
+app.use('/upload', uploadRouter);
 
 ///********************************************************** */
-app.use('/api/report', reportController);
+app.use('/report', reportController);
 
 
 // Game Creation & Logic
-app.use('/api/party', partyRoutes);
-app.use('/api/quiz', quizRouter);
+app.use('/party', partyRoutes);
+app.use('/quiz', quizRouter);
 
 // Chat
-app.use('/api/chat', chatRoutes);
+app.use('/chat', chatRoutes); 
 
-
-app.use("/api/admin", adminRoutes);
-app.use("/api/admin", adminRoutes);
-app.use("/api/reports", admin);
+app.use("/admin", adminRoutes);
+app.use("/admin", adminRoutes);
+app.use("/reports", admin);
 
 // Moderator Areas
-app.use('/api/moderator', moderatorRoutes);
-app.use('/api/moderatorShop', moderatorstoreRoutes);
-app.use("/api/moderatorRequests", moderatorRequestsRouter);
-app.use("/api/moderatorQuiz", moderatorQuizRoutes);
-app.use("/api/moderatorInfo", moderatorInfoSettingRoutes);
-app.use("/api/moderatorWordBank", moderatorWordBankRoutes);
+app.use('/moderator', moderatorRoutes);
+app.use('/moderatorShop', moderatorstoreRoutes);
+app.use("/moderatorRequests", moderatorRequestsRouter);
+app.use("/moderatorQuiz", moderatorQuizRoutes);
+app.use("/moderatorInfo", moderatorInfoSettingRoutes);
+app.use("/moderatorWordBank", moderatorWordBankRoutes);
 
 
 //========================================================================//
