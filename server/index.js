@@ -47,8 +47,18 @@ const server = http.createServer(app);
 
 const io = new Server(server, {
   cors: {
-    origin: process.env.CLIENT_URL || 'http://localhost:5173', 
-    credentials: true 
+    origin: function (origin, callback) {
+      const allowedOrigins = [process.env.CLIENT_URL, 'http://localhost:5173'];
+      const isVercelPreview = origin && origin.endsWith('.vercel.app');
+      
+      if (!origin || allowedOrigins.includes(origin) || isVercelPreview) {
+        callback(null, true);
+      } else {
+        callback(new Error('Not allowed by CORS'));
+      }
+    },
+    methods: ["GET", "POST"],
+    credentials: true
   }
 });
 
@@ -62,9 +72,26 @@ initializeSocket(io);
 //========================================================================//
 
 // --- CORE MIDDLEWARE ---
+const allowedOrigins = [
+  process.env.CLIENT_URL,               // Your main Vercel URL
+  'http://localhost:5173',               // Local development
+];
+
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:5173', 
-  credentials: true 
+  origin: function (origin, callback) {
+    // Allow requests with no origin (like mobile apps or postman)
+    if (!origin) return callback(null, true);
+
+    // Check if the origin matches our list OR is any Vercel preview URL
+    const isVercelPreview = origin.endsWith('.vercel.app');
+    
+    if (allowedOrigins.includes(origin) || isVercelPreview) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
+  credentials: true
 }));
 
 app.use(helmet());
