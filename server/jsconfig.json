@@ -1,0 +1,14 @@
+/* * ============================================================
+ * 🧠 EDITOR CONFIGURATION
+ * ============================================================
+ * Purpose: Tells VS Code to map "@/" to "src/".
+ * Benefit: Enables autocomplete and "Go to Definition" for aliases.
+ */
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "#src/*": ["./src/*"]
+    }
+  }
+}

@@ -1,0 +1,349 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+generator zod {
+  provider         = "zod-prisma-types"
+  output           = "./generated/zod"
+  useMultipleFiles = true
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// --- ENUMS ---
+enum Role {
+  PLAYER
+  ADMIN
+  MODERATOR
+}
+
+enum UserStatus {
+  active
+  banned
+}
+
+enum UserProfileStatus {
+  online
+  offline
+  inParty
+  inGame
+}
+
+enum GameType {
+  HungMan
+  Quiz
+}
+
+enum PublishStatus {
+  public
+  private
+  official
+}
+
+enum RequestStatus {
+  accepted
+  rejected
+  pending
+}
+
+enum PartyType {
+  private
+  public
+}
+
+enum PartyStatus {
+  finished
+  waiting
+  inGame
+}
+
+enum NotificationType {
+  FriendRequest
+  InviteToParty
+  ReportResponse
+  RequestResponse
+}
+
+enum NotificationStatus {
+  accepted
+  rejected
+  pending
+  Read
+}
+
+enum QuizCategory {
+  General
+  Technology
+  Science
+  History
+  Geography
+  Sports
+  Movies
+  Music
+  Gaming
+}
+
+// --- MODELS ---
+
+model User {
+  id       String @id @default(uuid())
+  username String @unique
+  email    String @unique
+
+  password String
+  status   UserStatus @default(active)
+  role     Role       @default(PLAYER)
+
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+  passwordResetToken   String?
+  passwordResetExpires DateTime?
+
+  // --- Relations ---
+
+  refreshTokens RefreshToken[]
+  userProfile   UserProfile?
+
+  // Accessories
+  addedAccessories Accessory[] @relation("AccessoryAdder")
+  ownedAccessories Accessory[] @relation("AccessoryOwner")
+
+  equippedAccessoryId String?
+  equippedAccessory   Accessory? @relation("AccessoryEquipper", fields: [equippedAccessoryId], references: [id], onDelete: SetNull)
+
+  // Achievements
+  achievements      Achievement[] @relation("AchievementOwner")
+  addedAchievements Achievement[] @relation("AchievementAdder")
+
+  // Social
+  messagesSent     PrivateMessage[] @relation("MessageSender")
+  messagesReceived PrivateMessage[] @relation("MessageReceiver")
+
+  requestsSent Request[]
+
+  // Friendships
+  friends  User[] @relation("UserFriends")
+  friendOf User[] @relation("UserFriends")
+
+  // Game Content
+  addedPacks QuizPack[]
+
+  // Party System
+  createdParties      Party[]
+  participatedParties PartyParticipant[]
+
+  // Reports
+  reportsFiled    Report[] @relation("ReportReporter")
+  reportsReceived Report[] @relation("ReportReported")
+
+  // Notifications
+  notificationsReceived Notification[] @relation("NotificationTarget")
+  notificationsCaused   Notification[] @relation("NotificationCauser")
+
+  addedWords Word[] @relation("WordAdder")
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model UserProfile {
+  userId String @id @default(uuid())
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  hungScore     Int @default(0)
+  questionScore Int @default(0)
+
+  displayName String  @default("Unknown")
+  avatarUrl   String  @default("https://upload.wikimedia.org/wikipedia/commons/2/2c/Default_pfp.svg")
+  bio         String?
+
+  status     UserProfileStatus @default(online)
+  lastSeenAt DateTime          @default(now())
+  coins      Int               @default(0)
+}
+
+model Achievement {
+  // NEW: The Stable Logic Key
+  id String @id @default(uuid())
+
+  // CHANGED: The Display Key (Unique, but not the PK)
+  name String @unique
+
+  description String   @default("achievement")
+  photoUrl    String
+  gameType    GameType
+  score       Int
+
+  adderId String?
+  adder   User?   @relation("AchievementAdder", fields: [adderId], references: [id], onDelete: SetNull)
+
+  owners User[] @relation("AchievementOwner")
+}
+
+model Accessory {
+  id              String  @id @default(uuid())
+  name            String  @unique
+  price           Int
+  framePhoto      String?
+  backgroundPhoto String?
+  fontType        String?
+  fontColor       String?
+
+  adderId String?
+  adder   User?   @relation("AccessoryAdder", fields: [adderId], references: [id], onDelete: SetNull)
+
+  owners    User[] @relation("AccessoryOwner")
+  equippers User[] @relation("AccessoryEquipper")
+}
+
+model PrivateMessage {
+  id           String   @id @default(uuid())
+  content      String
+  creationDate DateTime @default(now())
+
+  senderId String
+  sender   User   @relation("MessageSender", fields: [senderId], references: [id], onDelete: Cascade)
+
+  receiverId String
+  receiver   User   @relation("MessageReceiver", fields: [receiverId], references: [id], onDelete: Cascade)
+}
+
+model QuizPack {
+  id            String        @id @default(uuid())
+  title         String
+  coverUrl      String        @default("https://upload.wikimedia.org/wikipedia/commons/2/2c/Default_pfp.svg")
+  description   String        @default("no description")
+  publishStatus PublishStatus @default(public)
+  creationDate  DateTime      @default(now())
+
+  category QuizCategory @default(General)
+
+  questions QuizQuestion[]
+  parties   Party[]
+
+  request   Request?
+  playCount Int      @default(0)
+
+  adderId String?
+  adder   User?   @relation(fields: [adderId], references: [id], onDelete: SetNull)
+}
+
+model QuizQuestion {
+  id        String   @id @default(uuid())
+  text      String?
+  answer    String
+  createdAt DateTime @default(now())
+
+  packId String
+  pack   QuizPack @relation(fields: [packId], references: [id], onDelete: Cascade)
+}
+
+model Request {
+  id           String        @id @default(uuid())
+  status       RequestStatus @default(pending)
+  creationDate DateTime      @default(now())
+
+  quizPackId String   @unique
+  quizPack   QuizPack @relation(fields: [quizPackId], references: [id])
+
+  senderId String
+  sender   User   @relation(fields: [senderId], references: [id], onDelete: Cascade)
+
+  notifications Notification[]
+}
+
+model Report {
+  id           String        @id @default(uuid())
+  status       RequestStatus @default(pending)
+  content      String
+  creationDate DateTime      @default(now())
+
+  reportedId String
+  reported   User   @relation("ReportReported", fields: [reportedId], references: [id], onDelete: Cascade)
+
+  reporterId String?
+  reporter   User?   @relation("ReportReporter", fields: [reporterId], references: [id], onDelete: SetNull)
+
+  notifications Notification[]
+}
+
+model Party {
+  roomCode     String      @id @default(uuid())
+  name         String
+  type         PartyType   @default(public)
+  creationDate DateTime    @default(now())
+  gameType     GameType
+  status       PartyStatus @default(waiting)
+
+  quizPackId String?
+  quizPack   QuizPack? @relation(fields: [quizPackId], references: [id], onDelete: SetNull)
+
+  creatorId String
+  creator   User   @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+
+  participants  PartyParticipant[]
+  notifications Notification[]
+}
+
+model PartyParticipant {
+  userId        String
+  partyRoomCode String
+
+  isHost Boolean @default(false)
+  score  Int     @default(0)
+
+  joinedAt DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  party Party @relation(fields: [partyRoomCode], references: [roomCode], onDelete: Cascade)
+
+  @@id([userId, partyRoomCode])
+}
+
+model Notification {
+  id        String             @id @default(uuid())
+  type      NotificationType
+  status    NotificationStatus @default(pending)
+  content   String?
+  createdAt DateTime           @default(now())
+
+  targetId   String
+  targetUser User   @relation("NotificationTarget", fields: [targetId], references: [id], onDelete: Cascade)
+
+  causerId   String
+  causerUser User   @relation("NotificationCauser", fields: [causerId], references: [id], onDelete: Cascade)
+
+  partyRoomCode String?
+  relatedParty  Party?  @relation(fields: [partyRoomCode], references: [roomCode], onDelete: Cascade)
+
+  reportId      String?
+  relatedReport Report? @relation(fields: [reportId], references: [id], onDelete: Cascade)
+
+  requestId      String?
+  relatedRequest Request? @relation(fields: [requestId], references: [id], onDelete: Cascade)
+}
+
+model Word {
+  id        String   @id @default(uuid())
+  text      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relation: Who added this? (Must be Admin/Moderator)
+  // We make it optional (?) so we can seed "System Words" without a specific user if needed.
+  addedById String?
+  addedBy   User?   @relation("WordAdder", fields: [addedById], references: [id], onDelete: SetNull)
+}
+
+// npx prisma migrate dev --name your_migration_name
+// npx prisma studio

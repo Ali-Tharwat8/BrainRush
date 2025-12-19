@@ -1,0 +1,94 @@
+{
+  "landing": {
+    "title": "NovaPlay Gaming Arena",
+    "subtitle": "Your gateway to competitive online play",
+    "loginButton": "Sign In",
+    "registerButton": "Create Account"
+  },
+
+  "login": {
+    "title": "Welcome Back",
+    "subtitle": "Sign in to continue your journey",
+    "emailLabel": "Email",
+    "emailPlaceholder": "your.email@example.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "rememberMe": "Remember me",
+    "submitButton": "Sign In",
+    "noAccount": "Don't have an account?",
+    "signupLink": "Sign up",
+    "errors": {
+      "emailRequired": "Email is required",
+      "emailInvalid": "Please enter a valid email",
+      "passwordRequired": "Password is required",
+      "passwordTooShort": "Password must be at least 6 characters"
+    }
+  },
+
+  "register": {
+    "title": "Create Account",
+    "subtitle": "Join us and start your adventure",
+    "usernameLabel": "Username",
+    "usernamePlaceholder": "Choose a username",
+    "emailLabel": "Email",
+    "emailPlaceholder": "your.email@example.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Create a password",
+    "confirmPasswordLabel": "Confirm Password",
+    "confirmPasswordPlaceholder": "Confirm your password",
+    "submitButton": "Create Account",
+    "haveAccount": "Already have an account?",
+    "loginLink": "Login here",
+    "errors": {
+      "usernameRequired": "Username is required",
+      "usernameTooShort": "Username must be at least 3 characters",
+      "emailRequired": "Email is required",
+      "emailInvalid": "Please enter a valid email",
+      "passwordRequired": "Password is required",
+      "passwordTooShort": "Password must be at least 6 characters",
+      "confirmPasswordRequired": "Please confirm your password",
+      "passwordMismatch": "Passwords do not match"
+    }
+  },
+
+  "forgotPassword": {
+    "title": "Reset Password",
+    "subtitle": "Enter your email to receive a reset link",
+    "emailLabel": "Email Address",
+    "emailPlaceholder": "your.email@example.com",
+    "submitButton": "Send Reset Link",
+    "backToLogin": "Back to Login",
+    "errors": {
+      "emailRequired": "Email is required",
+      "emailInvalid": "Please enter a valid email"
+    }
+  },
+  
+  "resetPassword": {
+    "title": "New Password",
+    "subtitle": "Enter your new secure password",
+    "passwordLabel": "New Password",
+    "passwordPlaceholder": "Enter new password",
+    "confirmPasswordLabel": "Confirm Password",
+    "confirmPasswordPlaceholder": "Confirm new password",
+    "submitButton": "Change Password",
+    "errors": {
+      "passwordRequired": "Password is required",
+      "passwordTooShort": "Password must be at least 6 characters",
+      "passwordMismatch": "Passwords do not match"
+    }
+  },
+
+  "notFound": {
+    "code": "404",
+    "title": "Page not found",
+    "description": "Sorry, we couldn't find the page you're looking for.",
+    "homeButton": "Return Home"
+  },
+  
+  "common": {
+    "loading": "Loading...",
+    "success": "Success!",
+    "error": "An error occurred. Please try again."
+  }
+}
