@@ -2,7 +2,7 @@
 
 A real-time multiplayer gaming platform where players compete in Hangman and Quiz challenges.
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_Now-6366f1?style=for-the-badge)](https://brain-rush-nu.vercel.app)
+
 
 ---
 
