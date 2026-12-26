@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-label="BrainRush Real-Time Multiplayer Socket.io Arena and Leaderboard Simulation">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A1020"/>
+      <stop offset="50%" stop-color="#131A35"/>
+      <stop offset="100%" stop-color="#0A1020"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1E293B" stroke-width="0.6" opacity="0.5"/>
+    </pattern>
+    <style>
+      .title { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #F8FAFC; }
+      .sub { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 11px; fill: #A78BFA; letter-spacing: 0.8px; }
+      .lbl { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 10.5px; fill: #F1F5F9; font-weight: 700; }
+      .muted { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 9.5px; fill: #94A3B8; }
+      .card { fill: #0D1528; stroke: #243554; stroke-width: 1.2; rx: 10; }
+      @keyframes flow { to { stroke-dashoffset: -36; } }
+      .ws { stroke: #38BDF8; stroke-width: 2; stroke-dasharray: 5 5; animation: flow 0.9s linear infinite; fill: none; }
+      .ws-p { stroke: #A78BFA; stroke-width: 2; stroke-dasharray: 5 5; animation: flow 1s linear infinite; fill: none; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="420" rx="16" fill="url(#bg)"/>
+  <rect width="1000" height="420" rx="16" fill="url(#grid)"/>
+  <rect x="0.75" y="0.75" width="998.5" height="418.5" rx="16" fill="none" stroke="#243554" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="20" y="16" width="960" height="44" rx="10" fill="#0D1528" stroke="#1E3050"/>
+  <circle cx="40" cy="38" r="5" fill="#A78BFA">
+    <animate attributeName="opacity" values="1;0.3;1" dur="1.1s" repeatCount="indefinite"/>
+  </circle>
+  <text x="54" y="36" class="title">BRAINRUSH · REAL-TIME MULTIPLAYER SOCKET.IO GAME ENGINE</text>
+  <text x="54" y="51" class="sub">REACT 19 + EXPRESS 5 + SOCKET.IO 4.8 + PRISMA POSTGRESQL · QUIZ &amp; HANGMAN BATTLES</text>
+  <rect x="826" y="25" width="140" height="26" rx="6" fill="#2E1065" stroke="#A78BFA"/>
+  <text x="896" y="42" class="lbl" text-anchor="middle" fill="#DDD6FE">ROOM LIVE · 8/8</text>
+
+  <!-- LEFT: Live Party Players (React Clients) -->
+  <rect x="20" y="76" width="236" height="284" class="card"/>
+  <text x="138" y="98" class="lbl" text-anchor="middle" fill="#38BDF8">SYNCHRONIZED LOBBY</text>
+  <text x="138" y="113" class="muted" text-anchor="middle">Socket.io-Client · Live Presence</text>
+
+  <rect x="34" y="128" width="208" height="44" rx="7" fill="#132242" stroke="#38BDF8"/>
+  <circle cx="54" cy="150" r="10" fill="#38BDF8"/><text x="54" y="154" class="lbl" text-anchor="middle" fill="#0A1020">P1</text>
+  <text x="72" y="146" class="lbl" fill="#E0F2FE">Ali_Host</text>
+  <text x="72" y="162" class="muted" fill="#34D399">● inGame · +250 pts</text>
+
+  <rect x="34" y="182" width="208" height="44" rx="7" fill="#1E1B4B" stroke="#A78BFA"/>
+  <circle cx="54" cy="204" r="10" fill="#A78BFA"/><text x="54" y="208" class="lbl" text-anchor="middle" fill="#0A1020">P2</text>
+  <text x="72" y="200" class="lbl" fill="#EDE9FE">Omar_Dev</text>
+  <text x="72" y="216" class="muted" fill="#38BDF8">● Answered (1.4s)</text>
+
+  <rect x="34" y="236" width="208" height="44" rx="7" fill="#0E2A2F" stroke="#34D399"/>
+  <circle cx="54" cy="258" r="10" fill="#34D399"/><text x="54" y="262" class="lbl" text-anchor="middle" fill="#0A1020">P3</text>
+  <text x="72" y="254" class="lbl" fill="#D1FAE5">Nour_Pro</text>
+  <text x="72" y="270" class="muted" fill="#FCD34D">● Streak ×4</text>
+
+  <rect x="34" y="290" width="208" height="54" rx="7" fill="#101B33" stroke="#334155"/>
+  <text x="138" y="311" class="lbl" text-anchor="middle" fill="#CBD5E1">+ 5 More Players in Party</text>
+  <text x="138" y="328" class="muted" text-anchor="middle">Public / Private Rooms · Rematch</text>
+
+  <!-- WS Lines Left -> Center -->
+  <line x1="256" y1="150" x2="310" y2="180" class="ws"/>
+  <line x1="256" y1="204" x2="310" y2="210" class="ws-p"/>
+  <line x1="256" y1="258" x2="310" y2="245" class="ws"/>
+
+  <!-- CENTER: Real-Time Game Dispatcher & Live Round Card -->
+  <rect x="310" y="76" width="378" height="284" class="card"/>
+  <text x="499" y="98" class="lbl" text-anchor="middle" fill="#A78BFA">SOCKET.IO GAME DISPATCHER</text>
+  <text x="499" y="113" class="muted" text-anchor="middle">partyHandler.js · gameDispatcher.js · partyStateStore.js</text>
+
+  <!-- Live Quiz + Hangman Mode Showcase -->
+  <rect x="328" y="128" width="342" height="104" rx="9" fill="#111C38" stroke="#A78BFA" stroke-width="1.4"/>
+  <text x="342" y="148" class="lbl" fill="#FCD34D">ROUND 4 / 10 · TECHNOLOGY QUIZ + HANGMAN</text>
+  <text x="342" y="168" class="muted" fill="#E2E8F0">Word Challenge:  B  R  A  I  N  R  _  S  H</text>
+  <rect x="342" y="180" width="314" height="10" rx="5" fill="#0A1020"/>
+  <rect x="342" y="180" width="260" height="10" rx="5" fill="#38BDF8">
+    <animate attributeName="width" values="314;18;314" keyTimes="0;0.92;1" dur="5s" repeatCount="indefinite"/>
+    <animate attributeName="fill" values="#38BDF8;#F59E0B;#F87171;#38BDF8" keyTimes="0;0.65;0.90;1" dur="5s" repeatCount="indefinite"/>
+  </rect>
+  <text x="342" y="206" class="muted" fill="#34D399">Broadcast: round:tick · player:answer · round:results</text>
+  <text x="342" y="221" class="muted">9 Categories · Official &amp; Community Quiz Packs</text>
+
+  <!-- Core Backend Subsystems -->
+  <rect x="328" y="246" width="164" height="98" rx="8" fill="#101B33" stroke="#38BDF8"/>
+  <text x="410" y="267" class="lbl" text-anchor="middle" fill="#38BDF8">SOCIAL &amp; ECONOMY</text>
+  <text x="340" y="286" class="muted">• Friends &amp; Invites</text>
+  <text x="340" y="302" class="muted">• Private Messaging</text>
+  <text x="340" y="318" class="muted">• Shop &amp; Accessories</text>
+  <text x="340" y="334" class="muted">• Achievements &amp; XP</text>
+
+  <rect x="506" y="246" width="164" height="98" rx="8" fill="#101B33" stroke="#34D399"/>
+  <text x="588" y="267" class="lbl" text-anchor="middle" fill="#34D399">ADMIN &amp; MOD</text>
+  <text x="518" y="286" class="muted">• PLAYER/MOD/ADMIN</text>
+  <text x="518" y="302" class="muted">• Pack Moderation</text>
+  <text x="518" y="318" class="muted">• User Reports/Bans</text>
+  <text x="518" y="334" class="muted">• Live Analytics API</text>
+
+  <!-- WS Line Center -> Right -->
+  <line x1="688" y1="215" x2="722" y2="215" class="ws"/>
+
+  <!-- RIGHT: Live Leaderboard & Prisma PostgreSQL -->
+  <rect x="722" y="76" width="258" height="284" class="card"/>
+  <text x="851" y="98" class="lbl" text-anchor="middle" fill="#34D399">LIVE LEADERBOARD &amp; DB</text>
+  <text x="851" y="113" class="muted" text-anchor="middle">14 Prisma Models · PostgreSQL</text>
+
+  <!-- Animated Score Bars -->
+  <g transform="translate(738, 130)">
+    <rect x="0" y="0" width="226" height="36" rx="6" fill="#2A1D08" stroke="#F59E0B"/>
+    <text x="12" y="22" class="lbl" fill="#FCD34D">#1  Ali_Host</text>
+    <text x="214" y="22" class="lbl" text-anchor="end" fill="#FCD34D">2,480 XP</text>
+
+    <rect x="0" y="44" width="226" height="36" rx="6" fill="#132242" stroke="#38BDF8"/>
+    <text x="12" y="66" class="lbl" fill="#7DD3FC">#2  Nour_Pro</text>
+    <text x="214" y="66" class="lbl" text-anchor="end" fill="#7DD3FC">2,310 XP</text>
+
+    <rect x="0" y="88" width="226" height="36" rx="6" fill="#1E1B4B" stroke="#A78BFA"/>
+    <text x="12" y="110" class="lbl" fill="#DDD6FE">#3  Omar_Dev</text>
+    <text x="214" y="110" class="lbl" text-anchor="end" fill="#DDD6FE">2,190 XP</text>
+  </g>
+
+  <rect x="738" y="268" width="226" height="76" rx="8" fill="#0E2A2F" stroke="#34D399"/>
+  <text x="851" y="288" class="lbl" text-anchor="middle" fill="#6EE7B7">POSTGRESQL + PRISMA</text>
+  <text x="851" y="305" class="muted" text-anchor="middle">User · Party · QuizPack · Word</text>
+  <text x="851" y="320" class="muted" text-anchor="middle">Accessory · Achievement · Report</text>
+  <text x="851" y="335" class="muted" text-anchor="middle" fill="#34D399">Cloudinary Media + JWT Cookies</text>
+
+  <!-- Clean Inter-Panel WebSocket Pulses (Strictly Along Connector Lines) -->
+  <circle cx="258" cy="151" r="3.5" fill="#38BDF8">
+    <animate attributeName="cx" values="258;308" dur="1.4s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="151;179" dur="1.4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.18;0.82;1" dur="1.4s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="258" cy="257" r="3.5" fill="#A78BFA">
+    <animate attributeName="cx" values="258;308" dur="1.4s" begin="0.7s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="257;245" dur="1.4s" begin="0.7s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.18;0.82;1" dur="1.4s" begin="0.7s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="690" cy="215" r="3.5" fill="#34D399">
+    <animate attributeName="cx" values="690;720" dur="1.3s" begin="0.35s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.2;0.8;1" dur="1.3s" begin="0.35s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Bottom Strip -->
+  <rect x="20" y="372" width="960" height="34" rx="9" fill="#0D1528" stroke="#243554"/>
+  <text x="38" y="393" class="muted" fill="#CBD5E1">STACK:</text>
+  <text x="90" y="393" class="muted" fill="#38BDF8">React 19 · Vite 7 · Tailwind CSS · Radix UI · TanStack Query · Express 5 · Socket.io · Prisma · PostgreSQL</text>
+</svg>
